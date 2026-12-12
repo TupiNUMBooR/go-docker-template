@@ -36,6 +36,11 @@ func run(ctx context.Context, addr string) error {
 
 	go func() {
 		log.Printf("Listening on %s (version=%s)", addr, version)
+
+		if chaos, ok := os.LookupEnv("CHAOS_LEVEL"); ok {
+			log.Printf("CHAOS_LEVEL=%s", chaos)
+		}
+
 		errCh <- server.ListenAndServe()
 	}()
 
