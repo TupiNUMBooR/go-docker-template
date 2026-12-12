@@ -1,0 +1,9 @@
+# compose.yml
+services:
+  go-template:
+    image: ghcr.io/tupinumboor/go-template:latest
+    restart: unless-stopped
+    environment:
+      - CHAOS_LEVEL
+    ports:
+      - "17071:8080"
