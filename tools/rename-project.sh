@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# rename-template.sh
+# rename-project.sh
 set -euo pipefail
 
 # === functions ===
