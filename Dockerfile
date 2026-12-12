@@ -32,7 +32,8 @@ FROM scratch
 COPY --from=build /out/ /
 EXPOSE 8080
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+HEALTHCHECK --start-period=30s --start-interval=250ms \
+    --interval=15s --timeout=3s --retries=2 \
     CMD ["/server", "healthcheck"]
 
 ENTRYPOINT ["/server"]
