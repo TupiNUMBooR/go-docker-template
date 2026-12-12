@@ -16,6 +16,10 @@ var version = "dev"
 func hello(w http.ResponseWriter, r *http.Request) {
 	log.Printf("Request: %s %s", r.Method, r.URL.Path)
 	fmt.Fprintln(w, "Hello, World!")
+
+	if chaos, ok := os.LookupEnv("CHAOS_LEVEL"); ok {
+		fmt.Fprintf(w, "CHAOS_LEVEL=%s\n", chaos)
+	}
 }
 
 func run(ctx context.Context, addr string) error {

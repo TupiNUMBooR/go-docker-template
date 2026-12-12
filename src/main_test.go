@@ -4,10 +4,14 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 )
 
 func TestHello(t *testing.T) {
+	t.Setenv("CHAOS_LEVEL", "")
+	os.Unsetenv("CHAOS_LEVEL")
+
 	rec := httptest.NewRecorder()
 	hello(rec, httptest.NewRequest(http.MethodGet, "/", nil))
 
@@ -16,6 +20,17 @@ func TestHello(t *testing.T) {
 	}
 
 	if rec.Body.String() != "Hello, World!\n" {
+		t.Fatalf("Unexpected body: %q", rec.Body.String())
+	}
+}
+
+func TestHelloChaos(t *testing.T) {
+	t.Setenv("CHAOS_LEVEL", "42")
+
+	rec := httptest.NewRecorder()
+	hello(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+
+	if rec.Body.String() != "Hello, World!\nCHAOS_LEVEL=42\n" {
 		t.Fatalf("Unexpected body: %q", rec.Body.String())
 	}
 }
