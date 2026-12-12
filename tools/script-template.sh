@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# template.sh
+# script-template.sh
 set -euo pipefail
 
 # === functions ===
 usage() {
   echo "Usage: $0 [number]"
-  echo "This is a tiny Bash template."
+  echo "This is a tiny Bash template script."
 }
 
 error() {
