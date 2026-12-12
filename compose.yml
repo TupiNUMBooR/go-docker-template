@@ -8,6 +8,6 @@ services:
     image: go-docker-template:${VERSION:-dev}
     restart: unless-stopped
     environment:
-      - CHAOS_LEVEL
+      CHAOS_LEVEL:
     ports:
       - "17071:8080"

@@ -15,21 +15,15 @@ Minimal Docker-ready Go project template with repository configuration, license,
 
 [GitHub](https://github.com/tupinumboor/go-docker-template)
 
-## Run
+## Run locally
 
-Optionally create `.env` to configure the application:
-
-```dotenv
-CHAOS_LEVEL=42
-```
-
-Build and run:
+Optionally set `CHAOS_LEVEL` in `.env`.
 
 ```bash
 tools/run.sh
 ```
 
-Once the service is running, send a request from another terminal:
+Check the server from another terminal.
 
 ```bash
 curl http://localhost:17071

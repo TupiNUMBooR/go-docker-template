@@ -4,6 +4,6 @@ services:
     image: ghcr.io/tupinumboor/go-docker-template:${VERSION:-latest}
     restart: unless-stopped
     environment:
-      - CHAOS_LEVEL
+      CHAOS_LEVEL:
     ports:
       - "17071:8080"
