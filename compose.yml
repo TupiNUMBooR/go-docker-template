@@ -5,7 +5,7 @@ services:
       context: .
       args:
         VERSION: ${VERSION:-dev}
-    image: go-template:${VERSION:-dev}
+    image: go-docker-template:${VERSION:-dev}
     restart: unless-stopped
     environment:
       - CHAOS_LEVEL
