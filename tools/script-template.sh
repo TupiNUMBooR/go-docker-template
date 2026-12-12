@@ -27,7 +27,7 @@ number="${1-0}"
 # === checks ===
 [[ $# -le 1 ]] || error "Too many arguments"
 [[ "$number" =~ ^[0-9]+$ ]] || error "Expected a non-negative integer"
-[[ -n "${HOME:-}" ]] || error "HOME is not set"
+: "${HOME:?}"
 
 # === main ===
 echo "HOME=$HOME"
