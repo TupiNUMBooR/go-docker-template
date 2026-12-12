@@ -1,0 +1,11 @@
+# compose.yml
+services:
+  go-template:
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-dev}
+    image: go-template:${VERSION:-dev}
+    restart: unless-stopped
+    ports:
+      - "17071:8080"
