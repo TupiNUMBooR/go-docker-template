@@ -17,6 +17,14 @@ Minimal Docker-ready Go project template with repository configuration, license,
 
 ## Run
 
+Optionally create `.env` to configure the application:
+
+```dotenv
+CHAOS_LEVEL=42
+```
+
+Build and run:
+
 ```bash
 tools/run.sh
 ```
@@ -34,4 +42,32 @@ Create and push a version tag to trigger the release workflow:
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
+```
+
+## Deploy
+
+Configure the remote server in `.env`:
+
+```dotenv
+SSH_ADDRESS=user@server
+REMOTE_DIR=/opt/go-docker-template
+```
+
+Optionally configure the remote application in `deploy/.env`:
+
+```dotenv
+CHAOS_LEVEL=42
+```
+
+Deploy and start the services:
+
+```bash
+tools/server-deploy.sh
+```
+
+Open a remote shell or SFTP session:
+
+```bash
+tools/server-ssh.sh
+tools/server-sftp.sh
 ```

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -22,9 +23,32 @@ func hello(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func health(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
+}
+
+func checkHealth(url string) error {
+	client := &http.Client{
+		Timeout: 2 * time.Second,
+	}
+
+	resp, err := client.Get(url)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("unexpected health status: %d", resp.StatusCode)
+	}
+
+	return nil
+}
+
 func run(ctx context.Context, addr string) error {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", hello)
+	mux.HandleFunc("GET /{$}", hello)
+	mux.HandleFunc("GET /health", health)
 
 	server := &http.Server{
 		Addr:              addr,
@@ -32,23 +56,31 @@ func run(ctx context.Context, addr string) error {
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
+	log.Printf("Starting server (version=%s)", version)
+
+	if chaos, ok := os.LookupEnv("CHAOS_LEVEL"); ok {
+		log.Printf("CHAOS_LEVEL=%s", chaos)
+	}
+
+	listener, err := net.Listen("tcp", addr)
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+
+	log.Printf("Listening on %s", listener.Addr())
+
 	errCh := make(chan error, 1)
 
 	go func() {
-		log.Printf("Listening on %s (version=%s)", addr, version)
-
-		if chaos, ok := os.LookupEnv("CHAOS_LEVEL"); ok {
-			log.Printf("CHAOS_LEVEL=%s", chaos)
-		}
-
-		errCh <- server.ListenAndServe()
+		errCh <- server.Serve(listener)
 	}()
 
 	select {
 	case err := <-errCh:
 		return err
 	case <-ctx.Done():
-		log.Println("Shutting down...")
+		log.Printf("Shutting down (version=%s)...", version)
 	}
 
 	timeout, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -68,6 +100,13 @@ func run(ctx context.Context, addr string) error {
 
 func main() {
 	log.SetFlags(log.LstdFlags | log.LUTC | log.Lmicroseconds | log.Lshortfile)
+
+	if len(os.Args) == 2 && os.Args[1] == "healthcheck" {
+		if err := checkHealth("http://127.0.0.1:8080/health"); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 
 	ctx, stop := signal.NotifyContext(
 		context.Background(), os.Interrupt, syscall.SIGTERM,

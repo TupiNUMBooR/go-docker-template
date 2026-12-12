@@ -49,3 +49,21 @@ func TestRunShutdown(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestHealth(t *testing.T) {
+	rec := httptest.NewRecorder()
+	health(rec, httptest.NewRequest(http.MethodGet, "/health", nil))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("Unexpected status: %d", rec.Code)
+	}
+}
+
+func TestCheckHealth(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(health))
+	defer server.Close()
+
+	if err := checkHealth(server.URL); err != nil {
+		t.Fatal(err)
+	}
+}

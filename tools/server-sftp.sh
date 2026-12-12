@@ -22,8 +22,10 @@ source ./.env
 : "${REMOTE_DIR:?}"
 
 # === main ===
-local_dir="user/$(date -u +%Y%m%d-%H%M%SZ)"
+local_dir="$PWD/user/$(date -u +%Y%m%d-%H%M%SZ)"
 mkdir -p "$local_dir"
-cd "$local_dir"
 
-exec sftp -- "$SSH_ADDRESS:${REMOTE_DIR%/}/"
+trap 'rmdir -- "$local_dir" 2>/dev/null || true' EXIT
+
+cd "$local_dir"
+sftp -- "$SSH_ADDRESS:${REMOTE_DIR%/}/"

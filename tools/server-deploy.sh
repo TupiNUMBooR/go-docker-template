@@ -33,6 +33,9 @@ fi
 # === variables ===
 source ./.env
 
+files=(deploy/compose.yml)
+[[ ! -f deploy/.env ]] || files+=(deploy/.env)
+
 # === checks ===
 [[ $# -eq 0 ]] || error "Unexpected arguments"
 : "${SSH_ADDRESS:?}"
@@ -58,7 +61,7 @@ ssh "${ssh_opts[@]}" -- "$SSH_ADDRESS" "mkdir -p -- $remote_dir"
 
 log "Upload deployment files"
 rsync -av -s -e "$rsync_ssh" -- \
-  deploy/.env deploy/compose.yml \
+  "${files[@]}" \
   "$SSH_ADDRESS:${REMOTE_DIR%/}/"
 
 log "Deploy services"
