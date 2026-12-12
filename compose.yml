@@ -1,6 +1,6 @@
 # compose.yml
 services:
-  go-template:
+  go-docker-template:
     build:
       context: .
       args:

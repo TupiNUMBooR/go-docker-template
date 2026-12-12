@@ -1,6 +1,6 @@
 # compose.yml
 services:
-  go-template:
+  go-docker-template:
     image: ghcr.io/tupinumboor/go-docker-template:${VERSION:-latest}
     restart: unless-stopped
     environment:

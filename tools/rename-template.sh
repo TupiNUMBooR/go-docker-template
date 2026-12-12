@@ -21,8 +21,8 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
 fi
 
 # === variables ===
-old_name="go-docker-template"
-old_owner="tupinumboor"
+old_name=$(awk '$1 == "module" {print $2; exit}' src/go.mod)
+old_owner=$(sed -nE 's|.*ghcr.io/([^/]+)/.*|\1|p' deploy/compose.yml)
 
 name="${1:-}"
 owner="${2:-$old_owner}"
@@ -36,21 +36,19 @@ for file in README.md src/go.mod compose.yml deploy/compose.yml; do
   [[ -f "$file" ]] || error "Missing file: $file"
 done
 
-grep -qx "module $old_name" src/go.mod || error "Template already renamed"
-
 # === main ===
 printf '\n=== Rename Go module ===\n'
 sed -i "s|^module $old_name\$|module $name|" src/go.mod
 
 printf '\n=== Rename local Compose service ===\n'
 sed -i \
-  -e "s|^  go-template:|  $name:|" \
+  -e "s|^  $old_name:|  $name:|" \
   -e "s|image: $old_name:|image: $name:|" \
   compose.yml
 
 printf '\n=== Rename deployment Compose service ===\n'
 sed -i \
-  -e "s|^  go-template:|  $name:|" \
+  -e "s|^  $old_name:|  $name:|" \
   -e "s|ghcr.io/$old_owner/$old_name:|ghcr.io/$owner/$name:|" \
   deploy/compose.yml
 

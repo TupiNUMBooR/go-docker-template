@@ -67,3 +67,16 @@ func TestCheckHealth(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckHealthFailure(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(
+		func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusServiceUnavailable)
+		},
+	))
+	defer server.Close()
+
+	if err := checkHealth(server.URL); err == nil {
+		t.Fatal("Expected healthcheck error")
+	}
+}
