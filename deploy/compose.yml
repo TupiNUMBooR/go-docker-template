@@ -3,6 +3,7 @@ services:
   go-docker-template:
     image: ghcr.io/tupinumboor/go-docker-template:${VERSION:-latest}
     restart: unless-stopped
+    user: "${USER_ID:-0}:${GROUP_ID:-0}"
     environment:
       CHAOS_LEVEL:
     ports:

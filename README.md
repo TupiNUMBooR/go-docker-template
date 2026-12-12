@@ -17,7 +17,7 @@ Minimal Docker-ready Go project template with repository configuration, license,
 
 ## Run locally
 
-Optionally set `CHAOS_LEVEL` in `.env`.
+Set `CHAOS_LEVEL` in `.env` to customize the response. Use `USER_ID` and `GROUP_ID` to override `0:0`.
 
 ```bash
 tools/run.sh
@@ -47,11 +47,7 @@ SSH_ADDRESS=user@server
 REMOTE_DIR=/opt/go-docker-template
 ```
 
-Optionally configure the remote application in `deploy/.env`:
-
-```dotenv
-CHAOS_LEVEL=42
-```
+You can set `CHAOS_LEVEL`, `USER_ID`, and `GROUP_ID` in `deploy/.env`.
 
 Deploy and start the services:
 

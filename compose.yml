@@ -7,6 +7,7 @@ services:
         VERSION: ${VERSION:-dev}
     image: go-docker-template:${VERSION:-dev}
     restart: unless-stopped
+    user: "${USER_ID:-0}:${GROUP_ID:-0}"
     environment:
       CHAOS_LEVEL:
     ports:
